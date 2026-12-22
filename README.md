@@ -1,98 +1,161 @@
-# 📝 Notepad System: Setup Guide
+# Notepad – AI-Powered Notes Application
 
-Follow this guide **in order** to set up and run the application. This is a foolproof step-by-step process.
+A full-stack note-taking application built with **FastAPI and React**, featuring database-backed note management and AI assistant integration.
 
----
+The project explores backend API development, frontend-backend integration, database persistence, and the integration of AI capabilities into a web application.
 
-## 🛠️ Phase 1: Global Installations
-Before doing anything, ensure you have these two things installed on your computer:
-1. **Python (3.8+)**: [Download here](https://www.python.org/downloads/)
-2. **Node.js (18+)**: [Download here](https://nodejs.org/)
+## Features
 
----
+- **REST API:** Backend services developed using FastAPI.
+- **Note Management:** Application functionality for managing notes.
+- **Database Integration:** SQLAlchemy-based database operations.
+- **AI Assistant:** Integration of AI-powered assistance into the application.
+- **Frontend:** React-based user interface built with Vite.
+- **API Integration:** Communication between the frontend and backend through HTTP APIs.
 
-## � Phase 2: Get Your AI API Key
-The system uses AI for task summaries. **You must do this first.**
-1. Go to [Hugging Face Tokens](https://huggingface.co/settings/tokens).
-2. Create a **New Token** (Type: Read).
-3. Copy the token. You will need it for the next phase.
+## Technology Stack
 
----
+| Layer | Technologies |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | React, JavaScript, Vite |
+| Database / ORM | SQLite, SQLAlchemy |
+| API | REST, JSON |
+| Development | Git, npm, Python virtual environments |
 
-## ⚙️ Phase 3: Running the Backend
-*Run these commands one by one in your terminal.*
+## Architecture
 
-1. **Enter the backend folder**:
-   ```bash
-   cd backend
-   ```
-2. **Create a virtual environment**:
-   ```bash
-   python -m venv venv
-   ```
-3. **Activate the environment**:
-   - **Windows**: `.\venv\Scripts\activate`
-   - **Mac/Linux**: `source venv/bin/activate`
-4. **Install all Python libraries**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-5. **Set up your Configuration (API Key)**:
-   Create a file named `.env` inside the `backend` folder and paste this:
-   ```env
-   SECRET_KEY=my_secure_key
-   DATABASE_URL=sqlite:///mydatabase.db
-   AI_API_KEY=PASTE_YOUR_COPIED_TOKEN_HERE
-   ```
-6. **Start the server**:
-   ```bash
-   uvicorn main:app --reload
-   ```
-   *Keep this window open!*
+The application follows a frontend-backend architecture:
 
----
-
-## 🎨 Phase 4: Running the Frontend
-*Open a **new, second terminal window**.*
-
-1. **Enter the frontend folder**:
-   ```bash
-   cd frontend
-   ```
-2. **Install all UI libraries**:
-   ```bash
-   npm install
-   ```
-3. **Start the application**:
-   ```bash
-   npm run dev
-   ```
-
----
-
-## 🚀 Phase 5: View the Application
-Once both terminals are running:
-1. Open your browser.
-2. Go to: **[http://localhost:5173](http://localhost:5173)**
-
----
-
-## ✅ Checklist for Evaluation
-- [ ] Python and Node.js are installed.
-- [ ] Backend terminal is running `uvicorn`.
-- [ ] Frontend terminal is running `npm run dev`.
-- [ ] `.env` file exists in the `backend` folder with your API key.
+```text
+        React Frontend
+              |
+          HTTP / JSON
+              |
+        FastAPI Backend
+              |
+       Application Logic
+              |
+         SQLAlchemy
+              |
+           SQLite
+              
+       AI Assistant Integration
+```
 
 ## Project Structure
 
 ```text
-Notepad/
-├── backend/            # FastAPI application logic
-│   ├── main.py         # API entry point
-│   ├── models.py       # SQL Alchemy database models
-│   └── ai_assistant.py # AI/LLM integration
-├── frontend/           # Vite + React UI
-│   ├── src/            # Components and hooks
-│   └── index.html      # SPA entry point
-└── README.md           # This guide
+notepad-fastapi-backend/
+│
+├── backend/
+│   ├── application modules
+│   ├── API routes
+│   └── database integration
+│
+├── frontend/
+│   ├── React application
+│   ├── components
+│   └── UI functionality
+│
+└── README.md
 ```
+
+*Note: Update this structure to match the actual repository directories.*
+
+## Getting Started
+
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/jacobmathew627/notepad-fastapi-backend.git
+
+cd notepad-fastapi-backend
+```
+
+### Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Windows:
+
+```powershell
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the FastAPI application using the actual application entry point:
+
+```bash
+uvicorn main:app --reload
+```
+
+### Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+*Adjust the commands above if your actual project uses different entry points or directory names.*
+
+## API Documentation
+
+FastAPI provides interactive API documentation through:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+The available endpoints can be explored through the Swagger UI when the backend is running.
+
+## Engineering Focus
+
+This project provides practical experience with:
+
+- REST API development using FastAPI.
+- Database integration using SQLAlchemy.
+- Frontend-backend communication.
+- Structuring Python backend applications.
+- Integrating AI functionality into web applications.
+- Managing application configuration and dependencies.
+
+## Future Improvements
+
+- Expand automated unit and integration testing.
+- Improve API validation and error handling.
+- Add comprehensive API documentation.
+- Strengthen authentication and authorisation where required.
+- Add containerised development and deployment.
+- Improve database migration and schema management.
+
+## Author
+
+**Jacob Mathew**
+
+- GitHub: https://github.com/jacobmathew627
+- LinkedIn: https://www.linkedin.com/in/jacobmathew627/
